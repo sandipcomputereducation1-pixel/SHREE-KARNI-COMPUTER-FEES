@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:720px">
+  <h2>पुराना Database Backup Import करें</h2>
+  <p>केवल पहले से डाउनलोड की गई shree_karni_fees_backup.db फाइल चुनें। यह प्रक्रिया पुराना विद्यार्थी, फीस, Course और Admin रिकॉर्ड PostgreSQL में डालेगी।</p>
+  <form method="post" enctype="multipart/form-data">
+    <label for="backup_file">SQLite Backup (.db)</label>
+    <input id="backup_file" type="file" name="backup_file" accept=".db,.sqlite,.sqlite3" required>
+    <button type="submit" class="btn btn-primary">Backup Import करें</button>
+  </form>
+  <p><strong>सावधानी:</strong> यह Import केवल तभी चलेगा जब PostgreSQL में पहले से विद्यार्थी या फीस रिकॉर्ड न हों।</p>
+</div>
+{% endblock %}
